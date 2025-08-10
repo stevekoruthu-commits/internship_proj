@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEBO Apartments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/inter-ui/3.19.3/inter.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        :root {
+            --primary-color: #333333;
+            --primary-hover: #555555;
+            --light-gray: #f7f7f7;
+            --medium-gray: #e0e0e0;
+            --text-light: #888888;
+            --transition-speed: 0.3s;
+            --font-light: 300;
+            --font-regular: 400;
+            --font-medium: 500;
+            --section-spacing: 100px;
+            --letter-spacing-tight: -0.015em;
+            --letter-spacing-normal: 0;
+            --letter-spacing-wide: 0.05em;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--primary-color);
+            line-height: 1.6;
+            font-weight: var(--font-light);
+            letter-spacing: var(--letter-spacing-tight);
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 25px 0;
+            border-bottom: 1px solid var(--medium-gray);
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            transition: all var(--transition-speed) ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: var(--font-medium);
+            color: #333;
+            letter-spacing: 4px;
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+            padding: 0 20px;
+            position: relative;
+            z-index: 110;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background-color: var(--primary-color);
+            transition: width var(--transition-speed) ease;
+        }
+
+        .logo:hover::after {
+            width: 60%;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: var(--letter-spacing-wide);
+            font-weight: var(--font-regular);
+            position: relative;
+            transition: all var(--transition-speed) ease;
+            text-transform: uppercase;
+            padding: 5px 0;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 110;
+            position: absolute;
+            right: 0;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            margin: 5px 0;
+            background-color: var(--primary-color);
+            transition: all var(--transition-speed) ease;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                position: static;
+            }
+
+            .logo {
+                margin: 0 auto;
+            }
+
+            .nav-left, .nav-right {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 40px;
+                transition: all 0.4s ease;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+                z-index: 100;
+            }
+
+            .nav-left.active, .nav-right.active {
+                right: 0;
+            }
+
+            .nav-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                display: none;
+                z-index: 90;
+            }
+
+            .nav-overlay.active {
+                display: block;
+            }
+
+            .mobile-menu-btn.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .mobile-menu-btn.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .mobile-menu-btn.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+        }
+
+        /* Hero Introduction Section */
+        .hero-intro {
+            text-align: center;
+            margin-top: var(--section-spacing);
+            margin-bottom: var(--section-spacing);
+        }
+        .hero-intro h1 {
+            font-size: 64px;
+            font-weight: var(--font-medium);
+            margin-bottom: 16px;
+            color: var(--primary-color);
+            letter-spacing: -0.02em;
+        }
+        .hero-intro p {
+            font-size: 18px;
+            color: #555;
+            max-width: 750px;
+            margin: 0 auto 35px auto;
+            line-height: 1.8;
+            font-weight: var(--font-light);
+            letter-spacing: var(--letter-spacing-normal);
+        }
+        .hero-contact-button {
+           /* align-items: `center`; */ /* Invalid CSS, removed */
+           margin: 5px 10px;
+        }
+
+        /* Common style for main section titles */
+        .section-main-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: var(--font-medium);
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .apt-title:after,
+        .overview-title:after,
+        .floor-plan-title-toggle:after {
+            display: none;
+        }
+
+        .apt-header {
+            margin: 60px 0 0;
+            position: relative;
+        }
+
+        .apt-description-dropdown { /* This class appears unused */
+            max-height: none;
+            overflow: visible;
+            padding: 0 10px;
+            text-align: left;
+            letter-spacing: var(--letter-spacing-normal);
+        }
+
+        .hero-image-container {
+            width: 100%;
+            margin-bottom: var(--section-spacing);
+        }
+        .hero-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all var(--transition-speed) ease;
+            /* border-radius: 10px; */ /* Removed for full-width */
+        }
+
+        .hero-image:hover {
+            transform: scale(1.01);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .overview-section {
+            background-color: var(--light-gray);
+            border-radius: 12px;
+            padding: 50px 30px;
+            margin-bottom: var(--section-spacing);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .overview-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .overview-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ccc, #eee);
+        }
+
+        .apt-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: left;
+        }
+
+        .stat {
+            background-color: white;
+            padding: 25px 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat:before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #ddd, #f5f5f5);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .stat:hover:before {
+            top: 0;
+        }
+
+        .stat-number {
+            font-size: 54px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            transition: all var(--transition-speed) ease;
+            background: linear-gradient(45deg, #333, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: var(--letter-spacing-tight);
+            line-height: 1;
+        }
+
+        .stat:hover .stat-number {
+            transform: scale(1.1);
+        }
+
+        .stat-label {
+            font-weight: 300;
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: var(--letter-spacing-wide);
+            font-weight: var(--font-regular);
+        }
+
+        .apt-description {
+            margin-top: 40px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #666;
+            max-width: 80%;
+            letter-spacing: var(--letter-spacing-normal);
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .apt-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .feature-tag {
+            background-color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #555;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all var(--transition-speed) ease;
+            letter-spacing: var(--letter-spacing-normal);
+            font-weight: var(--font-regular);
+        }
+
+        .feature-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+            background-color: #f9f9f9;
+        }
+
+        .details-section {
+            margin-bottom: var(--section-spacing);
+        }
+
+        /* STYLES FOR NEW DETAIL CARDS */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .detail-card {
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            background-color: #fdfdfd;
+            padding: 20px 22px;
+            transition: all var(--transition-speed) ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+            display: flex;       /* ADDED */
+            align-items: center; /* ADDED */
+        }
+
+        .detail-card:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+            border-color: #c5c5c5;
+        }
+
+        .detail-card-icon { /* ADDED */
+            margin-right: 12px;
+            font-size: 1.3em;
+            color: var(--primary-color);
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .detail-card-text {
+            font-size: 15px;
+            color: #555;
+            font-weight: var(--font-regular);
+            letter-spacing: var(--letter-spacing-normal);
+            line-height: 1.5;
+            margin: 0;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .detail-card:hover .detail-card-text {
+            color: var(--primary-color);
+        }
+        /* END STYLES FOR NEW DETAIL CARDS */
+
+
+        .floor-plan-details-section {
+            margin-bottom: var(--section-spacing);
+        }
+
+        .floor-plan-image-display {
+            align-items: center;
+            max-width: 80%;
+            margin: 0 auto 20px auto;
+            display: block;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .floor-plan-image-display:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .floor-plan-accordions {
+            margin-top: 30px;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            background-color: #fdfdfd;
+            transition: box-shadow var(--transition-speed) ease;
+        }
+        .accordion-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .accordion-header {
+            background-color: transparent;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 18px 20px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            font-size: 17px;
+            font-weight: var(--font-medium);
+            transition: background-color var(--transition-speed) ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: var(--letter-spacing-normal);
+        }
+
+        .accordion-header:hover {
+            background-color: var(--light-gray);
+        }
+
+        .accordion-icon {
+            font-size: 20px;
+            font-weight: var(--font-light);
+            transition: transform var(--transition-speed) ease;
+            line-height: 1;
+        }
+
+        .accordion-item.active .accordion-header {
+             border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, padding 0.35s ease-out;
+            background-color: #fdfdfd;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            font-weight: var(--font-light);
+            letter-spacing: var(--letter-spacing-normal);
+        }
+
+        .accordion-content p {
+            margin-bottom: 12px;
+        }
+        .accordion-content p:first-child {
+             padding-top: 20px;
+        }
+        .accordion-content p:last-child {
+            margin-bottom: 20px;
+        }
+
+        .accordion-content strong {
+            font-weight: var(--font-medium);
+            color: var(--primary-color);
+        }
+
+        .floor-plan-note {
+            margin-top: 20px;
+            padding-left: 5px;
+            font-size: 13px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .gallery-section {
+            margin-bottom: var(--section-spacing);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: all var(--transition-speed) ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .signup-section {
+            text-align: center;
+            margin-bottom: var(--section-spacing);
+            padding: 60px 20px;
+            background-color: var(--light-gray);
+            border-radius: 15px;
+            transition: all var(--transition-speed) ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .signup-section:hover {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .signup-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid var(--medium-gray);
+            font-size: 14px;
+            background-color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-weight: var(--font-light);
+            transition: all var(--transition-speed) ease;
+            border-radius: 5px;
+            letter-spacing: var(--letter-spacing-normal);
+        }
+
+        .form-input::placeholder {
+            color: #aaa;
+            letter-spacing: var(--letter-spacing-normal);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-input:hover {
+            border-color: #aaa;
+        }
+
+        .form-button {
+            background-color: #fff;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 14px 40px;
+            font-size: 14px;
+            letter-spacing: var(--letter-spacing-normal);
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            font-weight: var(--font-regular);
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .form-button:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-button:active {
+            transform: translateY(-1px);
+        }
+
+        .form-button::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: -100%;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transition: all 0.6s ease;
+        }
+
+        .form-button:hover::after {
+            left: 100%;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all var(--transition-speed) ease;
+            border: 1px solid var(--medium-gray);
+            z-index: 100;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .scroll-top:hover svg {
+            fill: white;
+        }
+
+        .scroll-top svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--primary-color);
+            transition: all var(--transition-speed) ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero-intro h1 {
+                font-size: 32px;
+                letter-spacing: -0.015em;
+            }
+            .hero-intro p {
+                font-size: 16px;
+            }
+
+            .section-main-title {
+                font-size: 28px;
+                margin-bottom: 30px;
+                letter-spacing: -0.015em;
+            }
+
+            .apt-stats {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid { /* Updated from .details */
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .hero-image {
+                height: 350px;
+            }
+
+            .gallery-item {
+                height: 250px;
+                border-radius: 15px;
+            }
+
+            .scroll-top {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .apt-description {
+                max-width: 100%;
+                text-align: left;
+            }
+
+            .overview-section {
+                padding: 30px 20px;
+            }
+            .accordion-header {
+                font-size: 16px;
+                padding: 15px;
+            }
+            .accordion-content {
+                font-size: 14px;
+            }
+            .accordion-content p:first-child {
+                padding-top: 15px;
+            }
+            .accordion-content p:last-child {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="nav-container container">
+            <nav class="nav-menu">
+                <ul class="nav-left">
+                    <li><a href="#overview" class="nav-link">Overview</a></li>
+                    <li><a href="#details" class="nav-link">Details</a></li>
+                </ul>
+
+                <div class="logo">NEBO</div>
+
+                <ul class="nav-right">
+                    <li><a href="#floor-plan" class="nav-link">Floor Plan</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#signup" class="nav-link">Viewing</a></li>
+                </ul>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Intro Section -->
+    <div class="container">
+        <div class="hero-intro">
+            <h1>Welcome to Nebo Apartments</h1>
+            <p>Invest in one of Yelahanka's premier addresses, offering unparalleled high-end luxury apartments designed for an exceptional living experience.</p>
+            <a href="#signup" class="form-button hero-contact-button">Contact Us</a>
+            <a href="#signup" class="form-button hero-contact-button">Contact our agent</a>
+        </div>
+    </div>
+
+    <!-- Hero Image Section - Full Width -->
+    <div class="hero-image-container">
+        <img src="d:\work\AI\kitchen.png" alt="Modern kitchen with island" class="hero-image">
+    </div>
+
+    <!-- Container for the REST of the page content -->
+    <div class="container">
+        <div id="overview" class="overview-section">
+            <h2 class="section-main-title overview-title">Overview</h2>
+
+            <div class="apt-stats">
+                <div class="stat">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Bedrooms</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Rooms</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">120</div>
+                    <div class="stat-label">m²</div>
+                </div>
+            </div>
+
+            <p class="apt-description">
+                Experience modern city living in this beautifully designed apartment. Featuring open concept living spaces,
+                premium finishes, and stunning views, this apartment offers the perfect balance of comfort and style.
+                Located in a vibrant neighborhood with easy access to amenities and transportation.
+            </p>
+
+            <div class="apt-features">
+                <span class="feature-tag">South-facing</span>
+                <span class="feature-tag">High-end kitchen</span>
+                <span class="feature-tag">Walk-in closet</span>
+                <span class="feature-tag">Natural light</span>
+                <span class="feature-tag">City views</span>
+                <span class="feature-tag">Close to parks</span>
+            </div>
+        </div>
+
+        <div id="details" class="details-section">
+            <h2 class="section-main-title">Details</h2>
+            <div class="details-grid">
+                <div class="detail-card">
+                    <span class="detail-card-icon">✓</span>
+                    <p class="detail-card-text">Ceiling height — 3m</p>
+                </div>
+                <div class="detail-card">
+                    <span class="detail-card-icon">✓</span>
+                    <p class="detail-card-text">Central air conditioning system</p>
+                </div>
+                <div class="detail-card">
+                    <span class="detail-card-icon">✓</span>
+                    <p class="detail-card-text">Hardwood flooring throughout the apartment</p>
+                </div>
+                <div class="detail-card">
+                    <span class="detail-card-icon">✓</span>
+                    <p class="detail-card-text">Included high-end appliances</p>
+                </div>
+                <div class="detail-card">
+                    <span class="detail-card-icon">✓</span>
+                    <p class="detail-card-text">Amazing city and park views</p>
+                </div>
+                <div class="detail-card">
+                    <span class="detail-card-icon">✓</span>
+                    <p class="detail-card-text">Available for immediate move-in</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="floor-plan" class="floor-plan-details-section">
+            <h2 class="section-main-title floor-plan-title-toggle">
+                Floor Plan Details
+            </h2>
+            <img src="d:\work\AI\23709684-0513-4dab-a483-ac59982bd793.png" alt="Apartment Floor Plan" class="floor-plan-image-display">
+
+            <div class="floor-plan-accordions">
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header">
+                        Bedrooms
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>The apartment includes a 22 m² master bedroom in the north-west with a walk-in closet and a private 12 m² ensuite. There's also an 18 m² second bedroom in the north-central area, and a 22 m² flexible room in the south-west (labelled "Bedroom 1") that can be used as a study, guest room, or third bedroom, featuring an adjacent storage closet.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header">
+                        Bathrooms
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>In addition to the master ensuite, there are two full bathrooms. One is a 10 m² bathroom in the central-east area with a bathtub and an adjacent utility closet. The other is a 10 m² bathroom in the south-east near the entrance, equipped with a shower.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header">
+                        Living Areas
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>The entrance hallway offers a welcoming entry with double doors and access throughout the apartment. The kitchen and dining area is a 25 m² open-concept space on the east side, designed for cooking, dining, and entertaining, with room for a central island or table.</p>
+                    </div>
+                </div>
+            </div>
+             <p class="floor-plan-note">Note: Room names, labels, and dimensions are based on the provided floor plan. The flexible room (labelled "Bedroom 1" on plan) is described as such to align with the 2-bedroom listing, offering versatility.</p>
+        </div>
+
+        <div id="gallery" class="gallery-section">
+            <h2 class="section-main-title">Gallery</h2>
+            <div class="gallery">
+                <img src="d:\work\AI\dining room.png" alt="Modern dining room" class="gallery-item">
+                <img src="d:\work\AI\kitchen detail.png" alt="Kitchen detail" class="gallery-item">
+                <img src="d:\work\AI\living room.png" alt="Living room" class="gallery-item">
+                <img src="d:\work\AI\bedroom.png" alt="Bedroom" class="gallery-item">
+            </div>
+        </div>
+
+        <div id="signup" class="signup-section">
+            <h2 class="section-main-title signup-title">Sign up for viewing</h2>
+            <form class="signup-form" id="signupForm">
+                <input type="text" placeholder="Name" class="form-input" id="signupName" name="name" required>
+                <input type="email" placeholder="Email" class="form-input" id="signupEmail" name="email" required>
+                <input type="tel" placeholder="Phone number" class="form-input" id="signupPhone" name="phone" required>
+                <button type="button" class="form-button" id="signupButton">Sign Up</button>
+                <div id="formStatusMessage" style="margin-top: 15px; font-size: 14px;"></div>
+            </form>
+        </div>
+    </div> <!-- END of container for the rest of the page content -->
+
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <div class="scroll-top" id="scrollTop">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 4l-8 8h5v8h6v-8h5l-8-8z"/>
+        </svg>
+    </div>
+
+    <script>
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetElement = document.querySelector(this.getAttribute('href'));
+                if (targetElement) {
+                    const headerOffset = document.getElementById('header') ? document.getElementById('header').offsetHeight : 0;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset - 20;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+
+                if (window.innerWidth <= 768) {
+                    toggleMobileMenu();
+                }
+
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLeft = document.querySelector('.nav-left');
+        const navRight = document.querySelector('.nav-right');
+        const navOverlay = document.getElementById('navOverlay');
+
+        function toggleMobileMenu() {
+            if (mobileMenuBtn && navLeft && navRight && navOverlay) {
+                mobileMenuBtn.classList.toggle('active');
+                navLeft.classList.toggle('active');
+                navRight.classList.toggle('active');
+                navOverlay.classList.toggle('active');
+                document.body.style.overflow = navLeft.classList.contains('active') ? 'hidden' : '';
+            }
+        }
+
+        if (mobileMenuBtn && navOverlay) {
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            navOverlay.addEventListener('click', toggleMobileMenu);
+        }
+
+        // Scroll to top button & Header scroll effects
+        const scrollTopButton = document.getElementById('scrollTop');
+        const pageHeader = document.getElementById('header');
+
+        window.addEventListener('scroll', () => {
+            if (scrollTopButton) {
+                if (window.scrollY > 300) {
+                    scrollTopButton.classList.add('visible');
+                } else {
+                    scrollTopButton.classList.remove('visible');
+                }
+            }
+
+            if (pageHeader) {
+                if (window.scrollY > 50) {
+                    pageHeader.classList.add('scrolled');
+                } else {
+                    pageHeader.classList.remove('scrolled');
+                }
+            }
+
+            const sections = document.querySelectorAll('div[id^="overview"], div[id^="details"], div[id^="floor-plan"], div[id^="gallery"], div[id^="signup"], .apt-header');
+            let scrollPosition = window.scrollY + (pageHeader ? pageHeader.offsetHeight : 0) + 40;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                let sectionId = section.getAttribute('id');
+
+                if (sectionId) {
+                    const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+                    if (navLink) {
+                         if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                            navLink.classList.add('active');
+                        }
+                    }
+                }
+            });
+        });
+
+        if (scrollTopButton) {
+            scrollTopButton.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // NEW ACCORDION SCRIPT for Floor Plan Details
+        const accordionItems = document.querySelectorAll('.floor-plan-accordions .accordion-item');
+
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            const content = item.querySelector('.accordion-content');
+            const icon = item.querySelector('.accordion-icon');
+
+            if (header && content && icon) {
+                header.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                    if (item.classList.contains('active')) {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.textContent = '−';
+                    } else {
+                        content.style.maxHeight = '0px';
+                        icon.textContent = '+';
+                    }
+                });
+            }
+        });
+        // END ACCORDION SCRIPT
+
+        // Signup Form Submission
+        const signupForm = document.getElementById('signupForm');
+        const signupButton = document.getElementById('signupButton');
+        const signupNameInput = document.getElementById('signupName');
+        const signupEmailInput = document.getElementById('signupEmail');
+        const signupPhoneInput = document.getElementById('signupPhone');
+        const formStatusMessage = document.getElementById('formStatusMessage');
+
+        if (signupButton && signupForm && signupNameInput && signupEmailInput && signupPhoneInput && formStatusMessage) {
+            console.log("Form submission script initialized.");
+
+            signupButton.addEventListener('click', async function(event) {
+                event.preventDefault();
+                console.log("Sign Up button clicked!");
+
+                const name = signupNameInput.value.trim();
+                const email = signupEmailInput.value.trim();
+                const phone = signupPhoneInput.value.trim();
+
+                console.log("Data collected:", { name, email, phone });
+
+                if (!name || !email || !phone) {
+                    formStatusMessage.textContent = 'Please fill in all fields.';
+                    formStatusMessage.style.color = 'red';
+                    console.log("Validation failed: Empty fields");
+                    return;
+                }
+                if (!/^\S+@\S+\.\S+$/.test(email)) {
+                    formStatusMessage.textContent = 'Please enter a valid email address.';
+                    formStatusMessage.style.color = 'red';
+                    console.log("Validation failed: Invalid email");
+                    return;
+                }
+
+                const webhookUrl = 'https://hook.us1.make.com/tiiumyim78eezi1wkvm5gsc82kzappp9';
+                const data = {
+                    name: name,
+                    email: email,
+                    phoneNumber: phone
+                };
+                console.log("Sending data to webhook:", webhookUrl, data);
+
+                signupButton.disabled = true;
+                signupButton.textContent = 'Submitting...';
+                formStatusMessage.textContent = '';
+
+                try {
+                    const response = await fetch(webhookUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data),
+                    });
+
+                    console.log("Webhook response status:", response.status);
+                    console.log("Webhook response ok:", response.ok);
+
+                    if (response.ok) {
+                        formStatusMessage.textContent = 'Thank you! We have received your request and will be in touch soon.';
+                        formStatusMessage.style.color = 'green';
+                        signupForm.reset();
+                        console.log("Webhook submission successful.");
+                    } else {
+                        const errorData = await response.text();
+                        console.error('Webhook error response:', response.status, response.statusText, errorData);
+                        formStatusMessage.textContent = `Submission failed: ${response.statusText}. Please try again.`;
+                        formStatusMessage.style.color = 'red';
+                    }
+                } catch (error) {
+                    console.error('Catch block error sending data to webhook:', error);
+                    formStatusMessage.textContent = 'An error occurred while submitting your request. Please check your connection and try again.';
+                    formStatusMessage.style.color = 'red';
+                } finally {
+                    signupButton.disabled = false;
+                    signupButton.textContent = 'Sign Up';
+                }
+            });
+        } else {
+            console.error("One or more signup form elements not found. Webhook script not fully initialized.");
+        }
+
+    </script>
+</body>
+</html>
